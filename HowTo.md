@@ -1,14 +1,16 @@
 h1. How to use EasyXT
 
 EasyXT is intended to 'feel' more like classical Matlab when communicating with Imaris. A problem when we use the provided ImarisLib.jar file as-is is that it looks more like Java Syntax than Matlab Syntax. For example:
-        
-object = parent.GetChild(i-1);
+
+        object = parent.GetChild(i-1);
         objName = char(object.GetName);
 
 See the `char()` cast? We should not have to care that GetName returns a String and not a Char, like Matlab expects. This is why we want to hide such things to get a result closer to this
-    objName = XT.GetName(object);
+
+        objName = XT.GetName(object);
 
 Note the *XT* here is a variable that was initialized by calling
+
         XT = EasyXT;
 
 Which handled the connection to a currently opened Imaris Session directly. 
