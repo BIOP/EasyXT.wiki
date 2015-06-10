@@ -1,4 +1,4 @@
-# h1 How to use EasyXT
+# How to use EasyXT
 
 EasyXT is intended to 'feel' more like classical Matlab when communicating with Imaris. A problem when we use the provided ImarisLib.jar file as-is is that *it looks more like Java Syntax than Matlab Syntax*.
 For example:
@@ -31,7 +31,7 @@ This selects the first 'Spots'. As such. 'Type' is a Property and 'Spots' is the
         my_spots = XT.GetObject('Number', 1, 'Type', 'Spots');
 
 
-# h2 Getting Started
+## Getting Started
 
 The first time you start EasyXT, you should use the following command
 
@@ -45,7 +45,7 @@ Next time, all you need to do is run
 
 If there are no error messages, you're good to go. Don't forget that Imaris needs to be running for it to work.
 
-# h2 A First Example: Accessing Objects, the *GetObject* method
+## A First Example: Accessing Objects, the *GetObject* method
 
 Suppose you have two Spots objects, *Spots 1* and *Spots 2* and *Spots 2* is currently selected. You can do the following
 
