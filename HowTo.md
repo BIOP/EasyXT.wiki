@@ -45,7 +45,7 @@ Next time, all you need to do is run
 
 If there are no error messages, you're good to go. Don't forget that Imaris needs to be running for it to work.
 
-## A First Example: Accessing Objects, the *GetObject* method
+## A First Example: Accessing Objects, the _GetObject_ method
 
 Suppose you have two Spots objects, *Spots 1* and *Spots 2* and *Spots 2* is currently selected. You can do the following
 
@@ -56,6 +56,12 @@ Suppose you have two Spots objects, *Spots 1* and *Spots 2* and *Spots 2* is cur
 If you'd like to ask the user to pick an object, there's the _SelectDialog_ function
 
       name = XT.SelectDialog('Spots'); % This will prompt the user to pick one spots object from a list and return the name
+      mySpot = XT.GetObject('Type', 'Spots', 'Name', name); % Note that you could omit the type and just get it by name.
+
+If your spots are inside a folder called 'Spots Group', you can define that folder as a parent and grab the objects inside.
+
+      theFolder = XT.GetObject('Name', 'Spots Group'); % Grabs the folder in which the spots are
+      mySpot = XT.GetObject('Number', 2, 'Parent', theFolder); % Selects the second object inside the folder.
 
 
      
