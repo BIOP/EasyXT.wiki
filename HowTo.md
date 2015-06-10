@@ -36,4 +36,25 @@ The first time you start EasyXT, you should use the following command
 
         XT = EasyXT('setup');
 
-This will prompt you to provide the path to the Imaris Executable. This way EasyXT can locate ImarisLib and the XTensions folder. This is then saved to a .txt file for further use. 
+This will prompt you to provide the path to the Imaris Executable. This way EasyXT can locate ImarisLib and the XTensions folder. This is then saved to a .txt file for further use.
+
+Next time, all you need to do is run
+
+       XT = EasyXT;
+
+If there are no error messages, you're good to go. Don't forget that Imaris needs to be running for it to work.
+
+h2. A First Example: Accessing Objects, the *GetObject* method
+
+Suppose you have two Spots objects, *Spots 1* and *Spots 2* and *Spots 2* is currently selected. You can do the following
+
+      mySpot = XT.GetObject(); % Returns the current object (Spots 2)
+      mySpot = XT.GetObject('Type', 'Spots'); % Returns the first Spots object (Spots 1)
+      mySpot = XT.GetObject('Type', 'Spots', 'Number', 2); % Returns the second Spots object (Spots 2)
+
+If you'd like to ask the user to pick an object, there's the _SelectDialog_ function
+
+      name = XT.SelectDialog('Spots'); % This will prompt the user to pick one spots object from a list and return the name
+
+
+     
